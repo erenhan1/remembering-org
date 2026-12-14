@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="remembering-org: scattered messages gathered into pieces of work, each with its state">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- scattered messages -->
+  <g fill="none" stroke="#94a3b8" stroke-width="2">
+    <rect x="40"  y="52"  width="92" height="34" rx="7"/>
+    <rect x="70"  y="118" width="92" height="34" rx="7"/>
+    <rect x="28"  y="184" width="92" height="34" rx="7"/>
+    <rect x="88"  y="246" width="92" height="34" rx="7"/>
+    <rect x="178" y="84"  width="92" height="34" rx="7"/>
+    <rect x="196" y="200" width="92" height="34" rx="7"/>
+  </g>
+  <g fill="#94a3b8">
+    <rect x="52"  y="63"  width="56" height="5" rx="2"/><rect x="52"  y="73"  width="38" height="5" rx="2"/>
+    <rect x="82"  y="129" width="60" height="5" rx="2"/><rect x="82"  y="139" width="30" height="5" rx="2"/>
+    <rect x="40"  y="195" width="50" height="5" rx="2"/><rect x="40"  y="205" width="64" height="5" rx="2"/>
+    <rect x="100" y="257" width="58" height="5" rx="2"/><rect x="100" y="267" width="40" height="5" rx="2"/>
+    <rect x="190" y="95"  width="62" height="5" rx="2"/><rect x="190" y="105" width="34" height="5" rx="2"/>
+    <rect x="208" y="211" width="48" height="5" rx="2"/><rect x="208" y="221" width="60" height="5" rx="2"/>
+  </g>
+
+  <!-- arrows into matters -->
+  <g stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M300 101 C 340 101, 350 110, 386 110"/>
+    <path d="M318 217 C 350 217, 356 206, 386 206"/>
+  </g>
+
+  <!-- matters -->
+  <g>
+    <rect x="392" y="80" width="238" height="62" rx="12" fill="url(#g)" opacity="0.14" stroke="url(#g)" stroke-width="2"/>
+    <circle cx="416" cy="111" r="7" fill="#14b8a6"/>
+    <text x="432" y="106" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#64748b">PO-1182 · open</text>
+    <text x="432" y="127" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#64748b">waiting on the supplier · 4 days</text>
+
+    <rect x="392" y="176" width="238" height="62" rx="12" fill="url(#g)" opacity="0.14" stroke="url(#g)" stroke-width="2"/>
+    <circle cx="416" cy="207" r="7" fill="#f59e0b"/>
+    <text x="432" y="202" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#64748b">HIRE-27 · quiet</text>
+    <text x="432" y="223" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#64748b">possibly closed out of sight</text>
+  </g>
+
+  <!-- title -->
+  <text x="690" y="138" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="url(#g)">remembering-org</text>
+  <text x="692" y="180" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#64748b">A company brain for one person.</text>
+  <text x="692" y="208" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#64748b">Where each piece of your work stands,</text>
+  <text x="692" y="236" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#64748b">with a quote behind every line.</text>
+</svg>

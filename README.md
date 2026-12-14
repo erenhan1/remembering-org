@@ -1,69 +1,170 @@
-# remembering-org
+<p align="center">
+  <img src="assets/banner.svg" alt="remembering-org: a company brain for one person" width="100%">
+</p>
 
-An agent skill that builds a **company brain for one person**. It reads that person's own work conversations and records (mail, chat, meeting notes, tickets, documents) and keeps track of every piece of work they are part of: where it stands, who owns it, what it is waiting on, and the quote that shows it.
+<p align="center">
+  <img alt="Claude Skill" src="https://img.shields.io/badge/Claude-Skill-d97757">
+  <img alt="Licence: Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-blue">
+  <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-3776ab">
+  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-success">
+  <img alt="Runs locally" src="https://img.shields.io/badge/data-stays%20local-555">
+</p>
 
-It runs locally. The brain is a folder of plain files on your machine. Nothing is sent anywhere except to the language model your agent already uses.
+**remembering-org** is a [Claude skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) that builds a **company brain for one person**. Claude reads your own work conversations and records (mail, chat, meeting notes, tickets, documents) and keeps track of every piece of work you are part of:
+- where it stands;
+- who owns it;
+- what it is waiting on;
+- the quote that shows each of these.
 
-## What it does
+The brain is a folder of plain files on your machine. Nothing is sent anywhere except to Claude, which you already use.
 
-- **Asks about your organization first.** A short interview covers your role, the kinds of work you handle, the reference numbers you use, and which decisions the brain should help with.
-- **Takes your material three ways:** through accounts already connected to your agent, from exports (a mailbox file, a Slack-style export), or as text you paste into the chat.
-- **Groups messages into pieces of work** ("matters"): an order, a change request, a hiring request, a support case. A matter is grouped around the reference number that names it. Each document is a matter of its own.
-- **Reads the state of each matter:** open or closed, owner, waiting on whom. Work that has gone quiet is shown as *possibly closed out of sight*, so you check rather than assume.
-- **Answers questions with a quote.** A script checks every answer's quote against your own items. If no item you can open states it, the answer is **"not in the brain"**.
-- **Takes corrections.** Your corrections always win over the brain's readings, and they survive rebuilds.
+## How it works
+
+```mermaid
+flowchart LR
+    subgraph IN["Your material"]
+        A1["✉️ Mail"]
+        A2["💬 Chat"]
+        A3["📝 Meeting notes"]
+        A4["🎫 Tickets & records"]
+        A5["📋 Pasted text"]
+    end
+    IN --> B["Items<br/><i>one per message,<br/>original wording</i>"]
+    B --> C["Threads<br/><i>replies, chat threads,<br/>ticket comments</i>"]
+    C --> D["Matters<br/><i>pieces of work, named by<br/>their reference number</i>"]
+    D --> E["State<br/><i>open or closed · owner ·<br/>waiting on whom</i>"]
+    E --> F["📄 A page per matter"]
+    E --> G["📌 Waiting on you"]
+    B --> H["🔎 Answers with<br/>a checked quote"]
+```
+
+Claude does the **reading**: which piece of work a message is about, what state it is in, and what answers a question. A small Python script does everything that must be **repeatable**: storing items, forming threads and matters, applying rules, writing pages, and checking that every quoted answer really is in your material.
+
+### What a piece of work (a matter) is
+
+A matter forms around the reference number that names it: an order, a change request, a hiring request, a support case. Messages join it when Claude reads them as being *about* that work, not when they merely mention it. Each document is a matter of its own, and the work it serves is shown as "part of".
+
+```mermaid
+flowchart TB
+    R(["PO-1182<br/>supplier order"]):::root
+    T1["✉️ Order thread"] -->|about it| R
+    T2["🎫 Delivery ticket"] -->|about it| R
+    T3["📝 Weekly ops meeting"] -->|"one item is about it"| R
+    T4["✉️ Invoice query<br/>INV-25-123"] -.->|"mentions it in passing:<br/>not part of the matter"| R
+    D["📄 Supplier contract"] -->|"part of"| R
+    classDef root fill:#14b8a622,stroke:#14b8a6,stroke-width:2px
+```
+
+### What you get
+
+A page for every matter, with the evidence behind each line:
+
+```markdown
+# PO-1182: Replacement pump housings
+
+*As of 2025-03-14. Built from 6 item(s) you can open.*
+
+- **State:** open
+- **Owner:** A. Person
+- **Waiting on:** B. Supplier (since 2025-03-10)
+- **Last activity:** 2025-03-12
+- **Because:** "We will confirm the revised delivery date by Friday."
+```
+
+and a list of open work, split three ways:
+
+| Section | What it holds |
+|---|---|
+| **Waiting on you** | Open work whose next step is yours |
+| **Active** | Open work with recent activity, newest first |
+| **Quiet for 21 days or more** | *Possibly closed out of sight*: ask, don't assume |
+
+Answers come with their source, or not at all:
+
+> **You:** What did we agree as the fee for CR-07?
+> **Claude:** EUR 12,500. "The fee for the change is EUR 12,500" (email from A. Person, 2025-03-25)
+>
+> **You:** When does the new warehouse lease start?
+> **Claude:** Not in the brain. Nothing you have added mentions the lease. Adding the facilities thread or asking the office manager would help.
+
+## Install
+
+**Claude Code** (recommended: the brain then lives on your own disk). Clone the skill into your personal skills folder:
+
+```bash
+git clone https://github.com/erenhan1/remembering-org ~/.claude/skills/remembering-org
+```
+
+Then say **"set up my company brain"**. Claude starts the interview, asks where to keep the brain, and asks how you want to bring in your material. You need Python 3.9 or later; there is nothing else to install.
+
+**Other Claude apps.** Where your plan lets you add custom skills, upload this folder as a skill, with code execution turned on. The brain's files then live where Claude runs the code, so check that they persist between conversations before relying on it.
+
+## Getting your material in
+
+| Way | How | Best for |
+|---|---|---|
+| **Connected accounts** | Mail, chat or documents already connected to Claude, signed in as you | Ongoing use |
+| **Exports** | A mailbox file (`.mbox`), or a Slack-style export (`.zip`) | A big backlog at once |
+| **Paste** | Copy a thread or meeting notes into the chat; Claude turns it into items | No access, or a quick start |
+
+Never paste passwords or tokens into the chat. Access is set in Claude's own connector settings.
 
 ## What it is not
 
-- **Not a team brain.** Version 1 is built only from what *you* can open, so it never shows you anything you could not already see. A shared brain needs per-viewer filtering, which is not built yet.
+- **Not a team brain.** Version 1 is built only from what *you* can open, so it never shows you anything you could not already see.
 - **Not a tool for rating people.** It tracks pieces of work and roles, and refuses to rank or score individuals.
 - **Not an agent that acts.** It does not send, approve or close anything.
 - **Not "chat with your documents".** Its unit is the piece of work and its state, not the file.
 
-## Install (Claude Code)
-
-Copy this folder into your skills folder, for example `~/.claude/skills/remembering-org/`, then ask your agent to "set up my company brain". You need Python 3.9 or later; the script uses only the standard library.
-
-## The commands the agent runs
-
-```
-python scripts/brain.py init BRAIN --me-name "Your Name" --me-address you@example.com
-python scripts/brain.py ingest BRAIN items.json --format json      # or --format mbox / slack
-python scripts/brain.py build BRAIN                                # units, references, mentions to read
-python scripts/brain.py apply-mentions BRAIN labels.json           # form matters
-python scripts/brain.py state-todo BRAIN                           # matters whose state needs reading
-python scripts/brain.py apply-state BRAIN answers.json             # pages in BRAIN/matters, list in BRAIN/views
-python scripts/brain.py search BRAIN "question"                    # short passages for an answer
-python scripts/brain.py check BRAIN answers.json --out checked.json  # keep only answers whose quote is real
-```
-
-The agent does the reading (labelling mentions, judging state, answering), following the instructions in `reference/`. The script does everything that must be repeatable.
-
-## Privacy and your employer
-
-Your conversations contain other people's words. The brain stays on your machine. Whether your employer allows this is for you to check: company policy, and in some countries employee representatives. Never paste passwords or tokens into the chat. Set access in your agent's own connector settings.
-
 ## How well it works
 
-All figures come from **synthetic** test companies with known truth, not from real organizations. They come from a research project on company memory, and every test was stated in advance, including the ones that failed.
+Every figure comes from **synthetic** test companies with known truth, not from real organizations. They come from an open research project on company memory, where each test was stated before it was run, including the tests that failed.
 
 | Step | Result (synthetic) |
 |---|---|
 | Reference numbers found with one generic rule | Same as a company-specific rule (recall and precision 1.00) |
 | Matters formed | Pairwise precision 0.95, recall 0.82 |
-| State of matters seen in full | Lifecycle 87%, owner 94%; **waiting-on only 46%** (13 open matters) |
+| State of matters seen in full | Lifecycle 87%, owner 94%. Waiting-on 46% against the test's truth, but in 6 of the 7 misses the text shows the reader was right and the truth out of date (13 open matters) |
 | Brain built from pasted text | Same matters and state as from clean data |
 | Answers to 199 exam questions | 50% correct, 2% confidently wrong, 94% of unanswerable questions refused, no answer from outside the person's own material |
 
-Known weak points:
-- Who a piece of work is waiting on.
-- Matters seen only in part (the owner is often missing).
+**Known weak points:**
+- Matters you see only in part: the owner is often missing.
+- Waiting-on has not been measured against a truth that can be trusted.
 - Questions that need several facts combined.
+
+## The commands Claude runs
+
+<details>
+<summary>For the curious: <code>scripts/brain.py</code></summary>
+
+```
+python scripts/brain.py init BRAIN --me-name "Your Name" --me-address you@example.com
+python scripts/brain.py ingest BRAIN items.json --format json        # or --format mbox / slack
+python scripts/brain.py build BRAIN                                  # threads, references, mentions to read
+python scripts/brain.py apply-mentions BRAIN labels.json             # form matters
+python scripts/brain.py state-todo BRAIN                             # matters whose state needs reading
+python scripts/brain.py apply-state BRAIN answers.json               # pages in BRAIN/matters, list in BRAIN/views
+python scripts/brain.py search BRAIN "question"                      # short passages for an answer
+python scripts/brain.py check BRAIN answers.json --out checked.json  # keep only answers whose quote is real
+python scripts/brain.py status BRAIN                                 # counts
+```
+
+The reading instructions Claude follows are in [`reference/`](reference/).
+
+</details>
+
+## Privacy and your employer
+
+Your conversations contain other people's words. The brain stays on your machine, and nothing is sent anywhere except to Claude. Whether your employer allows this is for you to check: company policy, and in some countries employee representatives.
 
 ## Similar projects
 
-Open-source "company brain" and team-memory projects exist; several build a shared knowledge base or wiki for a whole team. This skill differs by working from one person's view, tracking the *state* of each piece of work rather than storing documents, and refusing any answer it cannot quote.
+Open-source "company brain" and team-memory projects exist, and several build a shared knowledge base or wiki for a whole team. This skill differs in three ways:
+- it works from one person's view;
+- it tracks the *state* of each piece of work rather than storing documents;
+- it refuses any answer it cannot quote.
 
 ## Licence
 
-Apache License 2.0. See `LICENSE` and `NOTICE`.
+Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
