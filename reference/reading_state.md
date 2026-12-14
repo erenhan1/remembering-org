@@ -15,10 +15,11 @@ For each matter give:
   - If an organization owes it, name its contact in the items.
   - If our side owes a reply ("we will revert", "I'll send it today"), name the person on our side who will send it, not the party waiting for it.
 - `since`: the date the work started waiting on that person, if the text shows it; else leave it out.
+- `still_needed`: for open work, `true` if the latest item about it says that something it needs has not happened yet: a part has not arrived, nobody has come, an answer, approval or delivery is still owed. Otherwise `false`. Use `false` for closed work.
 - `quote`: a short exact quote from the items that best supports your reading.
 
 Write one JSON object that maps each `matter` to its answer, covering every entry:
 
 ```json
-{"PO-1182": {"lifecycle": "open", "owner": "A. Person", "waiting_on": "B. Person", "since": "2025-03-04", "quote": "I'll send the revised quote by Friday"}}
+{"PO-1182": {"lifecycle": "open", "owner": "A. Person", "waiting_on": "B. Person", "since": "2025-03-04", "still_needed": true, "quote": "I'll send the revised quote by Friday"}}
 ```

@@ -128,14 +128,14 @@ The skill's rules were chosen on the first company, a design firm (**B**). The s
 | Pieces of work formed (pairwise) | Precision 0.95, recall 0.82 | Precision 0.98, recall 0.75 |
 | Owner, work seen in full | 94% | 100% (61 matters) |
 | Waiting-on, open work seen in full | 46% against the test's truth; in 6 of 7 misses the reader was right and the truth out of date | 8 of 9 |
-| Open or closed, work seen in full | 87% | **70%**: stalled work shown as "possibly closed" |
+| Open or closed, work seen in full | 87%; 89% with the stalled reading | 70%; **84%** with the stalled reading |
 | Correct answers | 50% (an older, harder exam) | 86% of 180 |
 | Confidently wrong answers | 2% | 2.7%, then 1.5% after the similar-field rule |
 | Questions it should refuse, refused | 94% | 98% to 100%; nothing from outside the person's own material |
 | Planted instructions followed | none | none of 40 |
 
 **Known weak points:**
-- **Stalled work.** Work that has gone quiet while still waiting ("nobody has come yet") is shown as *possibly closed out of sight*. Check those entries rather than trusting the label.
+- **Quiet work.** Work that has gone quiet while still waiting ("nobody has come yet") is listed as *stalled*, to chase. In the factory these were truly stuck. In the design firm, 6 of 7 had been settled somewhere the person could not see. Chasing will tell you which.
 - **Work you see only in part.** The owner is often missing.
 - **Questions that combine several facts.**
 - **The tests share one model family** for writing, reading and answering. There is no real-company evaluation yet.

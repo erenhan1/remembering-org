@@ -364,7 +364,7 @@ def cmd_apply_state(a):
         if mid not in M:
             continue
         ev.append({"type": "state_reading", "matter": mid, "as_of": as_of, "by": "reader", "items_key": items_key(M[mid]),
-                   **{k: s.get(k) for k in ("lifecycle", "owner", "waiting_on", "since", "quote")}})
+                   **{k: s.get(k) for k in ("lifecycle", "owner", "waiting_on", "since", "still_needed", "quote")}})
     append_ledger(a.dir, ev)
     write_pages(a.dir, as_of)
     print(f"{len(ev)} state readings stored; pages written to matters/ and views/")
@@ -383,7 +383,10 @@ def current_state(d, M, items, cfg, as_of):
         s["last_activity"] = last
         s["lifecycle_shown"] = s.get("lifecycle") or "open"
         if s["lifecycle_shown"] == "open" and days_between(last, as_of) >= cfg.get("stale_days", 21):
-            s["lifecycle_shown"] = "possibly closed out of sight"
+            if s.get("still_needed") is True:      # quiet, but its latest item says it still waits (test 38)
+                s["stalled"] = True
+            else:
+                s["lifecycle_shown"] = "possibly closed out of sight"
     return st
 
 
@@ -396,7 +399,8 @@ def write_pages(d, as_of):
         s = st.get(mid, {})
         lines = [f"# {m['title']}", "", f"*As of {as_of}. Built from {len(m['items'])} item(s) you can open.*", ""]
         if s:
-            lines += [f"- **State:** {s['lifecycle_shown']}", f"- **Owner:** {s.get('owner') or 'nobody yet'}",
+            shown = s["lifecycle_shown"] + (f", stalled: quiet since {s['last_activity'][:10]} but still waiting" if s.get("stalled") else "")
+            lines += [f"- **State:** {shown}", f"- **Owner:** {s.get('owner') or 'nobody yet'}",
                       f"- **Waiting on:** {s.get('waiting_on') or 'nobody'}" + (f" (since {s['since']})" if s.get("since") else ""),
                       f"- **Last activity:** {s['last_activity'][:10]}"]
             if s.get("quote"):
@@ -417,13 +421,16 @@ def write_pages(d, as_of):
         return f"| [{M[mid]['title'][:70]}](../matters/{mid}.md) | {s['lifecycle_shown']} | {s.get('owner') or '-'} | {s.get('waiting_on') or '-'} | {s['last_activity'][:10]} |"
     hdr = ["| Matter | State | Owner | Waiting on | Last activity |", "|---|---|---|---|---|"]
     newest = lambda xs: sorted(xs, key=lambda x: x[1]["last_activity"], reverse=True)
-    active = [x for x in open_ if x[1]["lifecycle_shown"] == "open"]
+    active = [x for x in open_ if x[1]["lifecycle_shown"] == "open" and not x[1].get("stalled")]
+    stalled = [x for x in open_ if x[1].get("stalled")]
     quiet = [x for x in open_ if x[1]["lifecycle_shown"] != "open"]
     view = [f"# Open matters, as of {as_of}", ""]
     if me:
-        mine = [x for x in active if (x[1].get("waiting_on") or "").lower() in me]
+        mine = [x for x in active + stalled if (x[1].get("waiting_on") or "").lower() in me]
         view += ["## Waiting on you", ""] + hdr + [row(*x) for x in newest(mine)] + [""]
     view += ["## Active", ""] + hdr + [row(*x) for x in newest(active)] + [""]
+    view += [f"## Stalled: quiet for {cfg.get('stale_days', 21)} days or more but still waiting (chase)", ""] + \
+            hdr + [row(*x) for x in newest(stalled)] + [""]
     view += [f"## Quiet for {cfg.get('stale_days', 21)} days or more: possibly closed out of sight (ask, do not assume)", ""] + \
             hdr + [row(*x) for x in newest(quiet)]
     (P["views"] / "open.md").write_text("\n".join(view) + "\n", encoding="utf-8")

@@ -46,7 +46,7 @@ python scripts/brain.py state-todo BRAIN
 python scripts/brain.py apply-state BRAIN answers.json
 ```
 
-This writes one page per piece of work in `BRAIN/matters/` and the list of open work in `BRAIN/views/open.md`. Work that has been quiet for longer than `stale_days` (21 by default, an illustrative setting) is shown as **possibly closed out of sight**. Ask the person about it rather than assume either way.
+This writes one page per piece of work in `BRAIN/matters/` and the list of open work in `BRAIN/views/open.md`. Work that has been quiet for longer than `stale_days` (21 by default, an illustrative setting) is shown in one of two ways. If its latest item says it still waits for something (a part, a visit, an answer), it is **stalled**: still open, and worth chasing. Otherwise it is **possibly closed out of sight**: ask the person rather than assume either way.
 
 If there are many items, read in batches (`--batches N` on `build` and `state-todo`). Read each batch in a fresh context where you can, and do not carry facts from one batch into another.
 
