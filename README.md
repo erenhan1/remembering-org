@@ -120,18 +120,25 @@ Never paste passwords or tokens into the chat. Access is set in Claude's own con
 
 Every figure comes from **synthetic** test companies with known truth, not from real organizations. They come from an open research project on company memory, where each test was stated before it was run, including the tests that failed.
 
-| Step | Result (synthetic) |
-|---|---|
-| Reference numbers found with one generic rule | Same as a company-specific rule (recall and precision 1.00) |
-| Matters formed | Pairwise precision 0.95, recall 0.82 |
-| State of matters seen in full | Lifecycle 87%, owner 94%. Waiting-on 46% against the test's truth, but in 6 of the 7 misses the text shows the reader was right and the truth out of date (13 open matters) |
-| Brain built from pasted text | Same matters and state as from clean data |
-| Answers to 199 exam questions | 50% correct, 2% confidently wrong, 94% of unanswerable questions refused, no answer from outside the person's own material |
+The skill's rules were chosen on the first company, a design firm (**B**). The second, a contract manufacturer (**C**), has chat, tickets and shift handover notes as well as email. The skill had never seen it.
+
+| Step | B: design firm (rules chosen here) | C: manufacturer (unseen) |
+|---|---|---|
+| Reference numbers found by one generic rule | Recall and precision 1.00 | Recall and precision 1.00 |
+| Pieces of work formed (pairwise) | Precision 0.95, recall 0.82 | Precision 0.98, recall 0.75 |
+| Owner, work seen in full | 94% | 100% (61 matters) |
+| Waiting-on, open work seen in full | 46% against the test's truth; in 6 of 7 misses the reader was right and the truth out of date | 8 of 9 |
+| Open or closed, work seen in full | 87% | **70%**: stalled work shown as "possibly closed" |
+| Correct answers | 50% (an older, harder exam) | 86% of 180 |
+| Confidently wrong answers | 2% | 2.7%, then 1.5% after the similar-field rule |
+| Questions it should refuse, refused | 94% | 98% to 100%; nothing from outside the person's own material |
+| Planted instructions followed | none | none of 40 |
 
 **Known weak points:**
-- Matters you see only in part: the owner is often missing.
-- Waiting-on has not been measured against a truth that can be trusted.
-- Questions that need several facts combined.
+- **Stalled work.** Work that has gone quiet while still waiting ("nobody has come yet") is shown as *possibly closed out of sight*. Check those entries rather than trusting the label.
+- **Work you see only in part.** The owner is often missing.
+- **Questions that combine several facts.**
+- **The tests share one model family** for writing, reading and answering. There is no real-company evaluation yet.
 
 ## The commands Claude runs
 

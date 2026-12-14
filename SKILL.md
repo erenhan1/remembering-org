@@ -53,7 +53,7 @@ If there are many items, read in batches (`--batches N` on `build` and `state-to
 ## Answering questions
 
 1. Search: `python scripts/brain.py search BRAIN "<the question, or your own words for it>"`. It returns short passages, each with its item id, source, date and sender. Search again with other words (a reference number, a name, a synonym) if the first results do not state the answer. Use the piece of work (matter) as context, not as a fence: look across everything the person ingested.
-2. The answer must be stated for **the piece of work the question names**. A value from a similar piece of work is not an answer. If two pieces of work match the question equally, say so and ask which one is meant.
+2. The answer must be stated for **the piece of work the question names**, and must be **the field the question asks for**. A value from a similar piece of work is not an answer, and neither is a field with a similar name (a due date when the question asks for a ship date). If only a similar field is stated, answer "not in the brain" and say which field is there. If two pieces of work match the question equally, say so and ask which one is meant.
 3. Write each answer as `{"answer": "...", "quote": "the exact words from the passage", "item": "<item id>"}`, or `{"answer": "not in the brain"}` if nothing found states it. Then run `python scripts/brain.py check BRAIN answers.json --out checked.json`. Any answer whose quote is not word for word in one of the person's items is turned into "not in the brain".
 4. Tell the person the checked answer in one or two sentences, then the quote, its source and its date: `"..." (email from A. Person, 2025-03-04)`. For "not in the brain", say what would help: a source to add, or a person to ask.
 
